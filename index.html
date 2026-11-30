@@ -342,8 +342,26 @@
   .word-popup{position:fixed;z-index:1000;background:var(--surface-3);border:1px solid var(--accent);
     border-radius:14px;padding:14px 18px;min-width:230px;max-width:300px;
     box-shadow:0 0 30px var(--glow-accent),0 12px 40px rgba(0,0,0,.25);
-    pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
-  .word-popup.show{opacity:1;transform:translateY(0)}
+    pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+  .word-popup{position:absolute}
+  .word-popup.show{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+  .word-popup .pop-rv{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+    padding-top:9px;border-top:1px dashed var(--border-strong);font-size:12px;color:var(--good);font-weight:700}
+  .word-popup .pop-rv button{background:transparent;border:1px solid var(--border-strong);color:var(--muted);
+    border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body)}
+  .word-popup .pop-rv.off{color:var(--muted)}
+
+  /* ПОВТОРИТЬ: свои слова */
+  .pb-item .pen{cursor:pointer}
+  .inrv::after{content:' ↻';color:var(--accent-2);font-weight:700}
+  .rv-modes{justify-content:center;margin-bottom:18px}
+  .rv-list{max-width:640px;margin:26px auto 0;padding:0;list-style:none}
+  .rv-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border)}
+  .rv-list .t{flex:1;min-width:0;overflow-wrap:anywhere}
+  .rv-list .t b{display:block}
+  .rv-list .t span{color:var(--muted);font-size:13px}
+  .rv-list button{background:transparent;border:1px solid var(--border-strong);color:var(--muted);border-radius:8px;
+    width:32px;height:32px;cursor:pointer;flex:none}
   .word-popup .pop-en{font-size:20px;font-weight:700;font-family:var(--font-display);
     background:var(--word-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .word-popup .pop-ipa{font-size:12px;color:var(--muted);font-style:italic;margin:3px 0 7px}
@@ -697,7 +715,7 @@
       <tbody id="rows"><tr><td class="num">1</td><td class="en" data-i="0">accomplish</td><td class="ipa">/əˈkʌmplɪʃ/</td><td>достигать, выполнять</td><td class="chk"><input type="checkbox" data-i="0"></td></tr><tr><td class="num">2</td><td class="en" data-i="1">adequate</td><td class="ipa">/ˈædɪkwət/</td><td>достаточный, адекватный</td><td class="chk"><input type="checkbox" data-i="1"></td></tr><tr><td class="num">3</td><td class="en" data-i="2">anticipate</td><td class="ipa">/ænˈtɪsɪpeɪt/</td><td>предвидеть, ожидать</td><td class="chk"><input type="checkbox" data-i="2"></td></tr><tr><td class="num">4</td><td class="en" data-i="3">assess</td><td class="ipa">/əˈses/</td><td>оценивать</td><td class="chk"><input type="checkbox" data-i="3"></td></tr><tr><td class="num">5</td><td class="en" data-i="4">boost</td><td class="ipa">/buːst/</td><td>повышать, усиливать</td><td class="chk"><input type="checkbox" data-i="4"></td></tr><tr><td class="num">6</td><td class="en" data-i="5">comprehensive</td><td class="ipa">/ˌkɒmprɪˈhensɪv/</td><td>всесторонний, полный</td><td class="chk"><input type="checkbox" data-i="5"></td></tr><tr><td class="num">7</td><td class="en" data-i="6">conventional</td><td class="ipa">/kənˈvenʃənl/</td><td>традиционный, обычный</td><td class="chk"><input type="checkbox" data-i="6"></td></tr><tr><td class="num">8</td><td class="en" data-i="7">crucial</td><td class="ipa">/ˈkruːʃl/</td><td>решающий, критически важный</td><td class="chk"><input type="checkbox" data-i="7"></td></tr><tr><td class="num">9</td><td class="en" data-i="8">demonstrate</td><td class="ipa">/ˈdemənstreɪt/</td><td>демонстрировать, показывать</td><td class="chk"><input type="checkbox" data-i="8"></td></tr><tr><td class="num">10</td><td class="en" data-i="9">eventually</td><td class="ipa">/ɪˈventʃuəli/</td><td>в конце концов</td><td class="chk"><input type="checkbox" data-i="9"></td></tr><tr><td class="num">11</td><td class="en" data-i="10">evident</td><td class="ipa">/ˈevɪdənt/</td><td>очевидный</td><td class="chk"><input type="checkbox" data-i="10"></td></tr><tr><td class="num">12</td><td class="en" data-i="11">fluctuate</td><td class="ipa">/ˈflʌktʃueɪt/</td><td>колебаться</td><td class="chk"><input type="checkbox" data-i="11"></td></tr><tr><td class="num">13</td><td class="en" data-i="12">genuine</td><td class="ipa">/ˈdʒenjuɪn/</td><td>подлинный, искренний</td><td class="chk"><input type="checkbox" data-i="12"></td></tr><tr><td class="num">14</td><td class="en" data-i="13">implement</td><td class="ipa">/ˈɪmplɪment/</td><td>внедрять, осуществлять</td><td class="chk"><input type="checkbox" data-i="13"></td></tr><tr><td class="num">15</td><td class="en" data-i="14">inevitable</td><td class="ipa">/ɪnˈevɪtəbl/</td><td>неизбежный</td><td class="chk"><input type="checkbox" data-i="14"></td></tr><tr><td class="num">16</td><td class="en" data-i="15">maintain</td><td class="ipa">/meɪnˈteɪn/</td><td>поддерживать, сохранять</td><td class="chk"><input type="checkbox" data-i="15"></td></tr><tr><td class="num">17</td><td class="en" data-i="16">notion</td><td class="ipa">/ˈnəʊʃn/</td><td>понятие, представление</td><td class="chk"><input type="checkbox" data-i="16"></td></tr><tr><td class="num">18</td><td class="en" data-i="17">reluctant</td><td class="ipa">/rɪˈlʌktənt/</td><td>неохотный, нежелающий</td><td class="chk"><input type="checkbox" data-i="17"></td></tr><tr><td class="num">19</td><td class="en" data-i="18">significant</td><td class="ipa">/sɪɡˈnɪfɪkənt/</td><td>значительный</td><td class="chk"><input type="checkbox" data-i="18"></td></tr><tr><td class="num">20</td><td class="en" data-i="19">thorough</td><td class="ipa">/ˈθʌrə/</td><td>тщательный</td><td class="chk"><input type="checkbox" data-i="19"></td></tr></tbody>
     </table>
     <section class="coll-box" id="collBox" hidden aria-labelledby="collTitle"></section>
-    <p style="color:var(--muted);font-size:13px;margin-top:10px;text-align:center">💡 Нажми на любое слово, чтобы увидеть подсказку</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:10px;text-align:center">💡 Нажми на незнакомое слово — увидишь перевод, а слово добавится в «Повторить»</p>
   </div>
 
   <!-- FLASHCARDS -->
@@ -746,7 +764,48 @@
   <div id="test"></div>
 
   <!-- REVIEW (SRS) -->
-  <div id="review"></div>
+  <div id="review">
+    <div class="pb-modes rv-modes">
+      <button type="button" id="rvModeCards" class="active">Карточки</button>
+      <button type="button" id="rvModeWrite">Письменно</button>
+    </div>
+    <div id="rvCardsView">
+      <div class="card result" id="rvEmpty" style="display:none;max-width:640px;margin:0 auto">
+        <div class="hint" style="margin:0">Здесь пока пусто.<br>Нажми на незнакомое слово или кнопку «Не знаю» в карточках —<br>и оно появится здесь.</div>
+      </div>
+      <div id="rvDeck">
+        <div class="fc-dir" role="group" aria-label="Какой стороной показывать карточку"><button type="button" data-dir="fwd">EN → RU</button><button type="button" data-dir="rev">RU → EN</button><button type="button" data-dir="mix">Вперемешку</button></div>
+
+        <div class="fc-wrap">
+          <div class="fc-card" id="rvCard">
+            <div class="fc-front">
+              <div class="fc-label">По-английски</div>
+              <div class="fc-word" id="rvCardEn" style="font-size:28px;line-height:1.3"></div>
+              <div class="fc-ipa" id="rvCardIpa"></div>
+            </div>
+            <div class="fc-back">
+              <div class="fc-label">Перевод</div>
+              <div class="fc-ru" id="rvCardRu" style="font-size:21px;line-height:1.4"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-hint">Нажми на карточку, чтобы перевернуть</div>
+        <div class="fc-nav">
+          <button type="button" id="rvPrev">‹</button>
+          <span class="fc-counter" id="rvCounter"></span>
+          <button type="button" id="rvNext">›</button>
+        </div>
+        <div class="fc-progress-row">
+          <button type="button" id="rvKnow">✓ Знаю — убрать</button>
+          <button type="button" id="rvSkip">✗ Не знаю — оставить</button>
+          <button type="button" id="rvShuffle">⇄ Перемешать</button>
+        </div>
+        <div id="rvStatus" style="color:var(--muted);font-size:13px;text-align:center;margin-top:12px"></div>
+        <ul class="rv-list" id="rvList"></ul>
+      </div>
+    </div>
+    <div id="rvWrite" style="display:none"></div>
+  </div>
 
   <!-- PHRASES -->
   <div id="phrases" style="display:none">
@@ -928,7 +987,7 @@
   </div>
 
   <footer>
-    <span id="footCounts">Английский B1 → B2</span> · прогресс сохраняется в этом браузере автоматически.<span id="ver"><br>версия от 13.09.2026</span>
+    <span id="footCounts">Английский B1 → B2</span> · прогресс сохраняется в этом браузере автоматически.<span id="ver"><br>версия от 30.11.2026</span>
   </footer>
 </div>
 
@@ -937,6 +996,7 @@
   <div class="pop-en" id="popEn"></div>
   <div class="pop-ipa" id="popIpa"></div>
   <div class="pop-ru" id="popRu"></div>
+  <div class="pop-rv" id="popRv"><span id="popRvText"></span><button type="button" id="popRvBtn"></button></div>
 </div>
 
 <script id="speaking-data" type="application/json">{"topics":[{"cat":"TRAVELLING","ru":"Путешествия","items":[{"en":"the Great Wall of China","ipa":"/ðə ˌɡreɪt ˈwɔːl əv ˈtʃaɪnə/","ru":"Великая Китайская стена","note":"Так правильно. «The Great Chinese Wall» — калька с русского, носители так не говорят."},{"en":"I've been to China","ipa":"/aɪv ˈbiːn tə ˈtʃaɪnə/","ru":"Я был в Китае (и вернулся)"},{"en":"fatty food","ipa":"/ˈfæti fuːd/","ru":"жирная еда"},{"en":"heavy food","ipa":"/ˈhevi fuːd/","ru":"тяжёлая еда"},{"en":"Chinese cuisine","ipa":"/ˌtʃaɪˈniːz kwɪˈziːn/","ru":"китайская кухня"},{"en":"last year I went to Turkey twice","ipa":"/aɪ ˈwent tə ˈtɜːki twaɪs/","ru":"в прошлом году я дважды ездил в Турцию","note":"«I was to Turkey» — ошибка. Правильно: I went to Turkey / I was in Turkey."},{"en":"there's a great view over the sea","ipa":"/ə ˌɡreɪt ˈvjuː ˌəʊvə ðə ˈsiː/","ru":"оттуда прекрасный вид на море"},{"en":"mosque","ipa":"/mɒsk/","ru":"мечеть"},{"en":"traveller","ipa":"/ˈtrævələ/","ru":"путешественник"},{"en":"tourist","ipa":"/ˈtʊərɪst/","ru":"турист"},{"en":"plan in advance","ipa":"/ˌplæn ɪn ədˈvɑːns/","ru":"планировать заранее","note":"«Заранее» — это только in advance; всё выражение = «планировать заранее»."},{"en":"play it by ear","ipa":"/ˌpleɪ ɪt baɪ ˈɪə/","ru":"действовать по обстоятельствам, решать на ходу","note":"В конспекте перевод «плыть по течению» — это не то. Play it by ear = не планировать, решать на месте."},{"en":"go with the flow","ipa":"/ˌɡəʊ wɪð ðə ˈfləʊ/","ru":"плыть по течению, не сопротивляться"},{"en":"heavy rain","ipa":"/ˌhevi ˈreɪn/","ru":"сильный дождь"},{"en":"my plans went amiss","ipa":"/maɪ ˈplænz went əˈmɪs/","ru":"мои планы пошли не так"},{"en":"get over it","ipa":"/ˌɡet ˈəʊvər ɪt/","ru":"пережить, справиться с этим"},{"en":"stick to your plans","ipa":"/ˌstɪk tə jɔː ˈplænz/","ru":"придерживаться плана"},{"en":"advantages","ipa":"/ədˈvɑːntɪdʒɪz/","ru":"преимущества"},{"en":"sights","ipa":"/saɪts/","ru":"достопримечательности"},{"en":"go sightseeing","ipa":"/ˌɡəʊ ˈsaɪtsiːɪŋ/","ru":"осматривать достопримечательности","note":"В конспекте «осмотр их» — это глагольное выражение: go sightseeing."},{"en":"hop-on / hop-off bus","ipa":"/ˌhɒp ɒn ˌhɒp ˈɒf bʌs/","ru":"экскурсионный автобус со свободной посадкой и высадкой"},{"en":"double-decker","ipa":"/ˌdʌbl ˈdekə/","ru":"двухэтажный автобус"},{"en":"convenient","ipa":"/kənˈviːniənt/","ru":"удобный"},{"en":"get on well with","ipa":"/ˌɡet ɒn ˈwel wɪð/","ru":"хорошо ладить с"},{"en":"fall out","ipa":"/ˌfɔːl ˈaʊt/","ru":"поссориться, поругаться"},{"en":"spoil","ipa":"/spɔɪl/","ru":"испортить"},{"en":"identify","ipa":"/aɪˈdentɪfaɪ/","ru":"определить, распознать"},{"en":"talk to somebody","ipa":"/ˈtɔːk tə ˌsʌmbədi/","ru":"разговаривать с кем-то"},{"en":"free / independent","ipa":"/friː, ˌɪndɪˈpendənt/","ru":"свободный / самостоятельный"},{"en":"depend on","ipa":"/dɪˈpend ɒn/","ru":"зависеть от"},{"en":"theme park","ipa":"/ˈθiːm pɑːk/","ru":"парк аттракционов"},{"en":"scared to death","ipa":"/ˌskeəd tə ˈdeθ/","ru":"напуган до смерти"},{"en":"market","ipa":"/ˈmɑːkɪt/","ru":"рынок"},{"en":"locals","ipa":"/ˈləʊklz/","ru":"местные жители"},{"en":"blend in","ipa":"/ˌblend ˈɪn/","ru":"слиться с местными, не выделяться"},{"en":"bring back memories","ipa":"/ˌbrɪŋ bæk ˈmeməriz/","ru":"навевать воспоминания","note":"Обычно говорят bring back memories, а не просто bring memories."},{"en":"remind of a place","ipa":"/rɪˈmaɪnd əv ə ˈpleɪs/","ru":"напоминать о месте"}]},{"cat":"FILMS AND SERIES","ru":"Фильмы и сериалы","items":[{"en":"a series","ipa":"/ˈsɪəriːz/","ru":"сериал (форма не меняется: one series — two series)","note":"Внимание: series = сериал целиком, а не «серия»."},{"en":"an episode","ipa":"/ən ˈepɪsəʊd/","ru":"серия, эпизод","note":"Русская «серия» по-английски episode. Частая ошибка — сказать series."},{"en":"genre","ipa":"/ˈʒɒnrə/","ru":"жанр"},{"en":"thriller","ipa":"/ˈθrɪlə/","ru":"триллер","note":"В конспекте «боевик» — это неверно. Боевик = action film."},{"en":"action film","ipa":"/ˈækʃn fɪlm/","ru":"боевик"},{"en":"plot","ipa":"/plɒt/","ru":"сюжет"},{"en":"suspense","ipa":"/səˈspens/","ru":"напряжённое ожидание, саспенс","note":"Не просто «ожидание» — именно тревожное напряжение перед развязкой."},{"en":"light-hearted","ipa":"/ˌlaɪt ˈhɑːtɪd/","ru":"лёгкий, беззаботный"},{"en":"intense","ipa":"/ɪnˈtens/","ru":"напряжённый"},{"en":"energise","ipa":"/ˈenədʒaɪz/","ru":"заряжать энергией"},{"en":"cheer up","ipa":"/ˌtʃɪər ˈʌp/","ru":"взбодриться, поднять настроение"},{"en":"lift your spirits","ipa":"/ˌlɪft jɔː ˈspɪrɪts/","ru":"поднимать настроение"},{"en":"feel low / feel blue","ipa":"/ˌfiːl ˈləʊ, ˌfiːl ˈbluː/","ru":"грустить, хандрить"},{"en":"documentary","ipa":"/ˌdɒkjuˈmentri/","ru":"документальный фильм"},{"en":"all-time favourite","ipa":"/ˌɔːl taɪm ˈfeɪvərɪt/","ru":"любимый на все времена"},{"en":"cast","ipa":"/kɑːst/","ru":"актёрский состав"},{"en":"screenwriting","ipa":"/ˈskriːnraɪtɪŋ/","ru":"написание сценария (процесс)","note":"Сам сценарий как текст — script или screenplay."},{"en":"script / screenplay","ipa":"/skrɪpt, ˈskriːnpleɪ/","ru":"сценарий"},{"en":"set / scenery","ipa":"/set, ˈsiːnəri/","ru":"декорации","note":"Decoration — это украшение (например, ёлочное). В кино декорации = set."},{"en":"special effects","ipa":"/ˌspeʃl ɪˈfekts/","ru":"спецэффекты"},{"en":"director","ipa":"/dəˈrektə/","ru":"режиссёр"},{"en":"cameraman","ipa":"/ˈkæmrəmæn/","ru":"оператор"},{"en":"binge-watch","ipa":"/ˈbɪndʒ wɒtʃ/","ru":"смотреть запоем"},{"en":"binge-watcher","ipa":"/ˈbɪndʒ wɒtʃə/","ru":"тот, кто смотрит сериалы запоем"},{"en":"streaming platform","ipa":"/ˈstriːmɪŋ ˌplætfɔːm/","ru":"стриминговая платформа"},{"en":"go in blind","ipa":"/ˌɡəʊ ɪn ˈblaɪnd/","ru":"идти вслепую, без подготовки","note":"«In blind» отдельно не употребляется — нужен глагол: go in blind."},{"en":"character","ipa":"/ˈkærəktə/","ru":"персонаж"},{"en":"intelligent","ipa":"/ɪnˈtelɪdʒənt/","ru":"умный, сообразительный"},{"en":"confident","ipa":"/ˈkɒnfɪdənt/","ru":"уверенный в себе"},{"en":"fit","ipa":"/fɪt/","ru":"в хорошей физической форме"},{"en":"muscular","ipa":"/ˈmʌskjələ/","ru":"мускулистый"},{"en":"it resonates with me","ipa":"/ɪt ˈrezəneɪts wɪð miː/","ru":"это находит во мне отклик","note":"Конструкция: resonate WITH somebody."}]},{"cat":"FUTURE CAREER","ru":"Будущая карьера","items":[{"en":"certain","ipa":"/ˈsɜːtn/","ru":"уверенный, определившийся"},{"en":"physicist","ipa":"/ˈfɪzɪsɪst/","ru":"физик"},{"en":"earn well","ipa":"/ˌɜːn ˈwel/","ru":"хорошо зарабатывать"},{"en":"responsibility","ipa":"/rɪˌspɒnsəˈbɪləti/","ru":"ответственность"},{"en":"go bankrupt","ipa":"/ˌɡəʊ ˈbæŋkrʌpt/","ru":"обанкротиться"},{"en":"follow your passion","ipa":"/ˌfɒləʊ jɔː ˈpæʃn/","ru":"следовать за своим призванием"},{"en":"career path","ipa":"/kəˈrɪə pɑːθ/","ru":"карьерный путь"},{"en":"achieve","ipa":"/əˈtʃiːv/","ru":"достигать"},{"en":"set goals","ipa":"/ˌset ˈɡəʊlz/","ru":"ставить цели"},{"en":"move forward","ipa":"/ˌmuːv ˈfɔːwəd/","ru":"двигаться вперёд"},{"en":"communication skills","ipa":"/kəˌmjuːnɪˈkeɪʃn skɪlz/","ru":"навыки общения"},{"en":"emotional intelligence","ipa":"/ɪˌməʊʃənl ɪnˈtelɪdʒəns/","ru":"эмоциональный интеллект"},{"en":"employee","ipa":"/ɪmˈplɔɪiː/","ru":"сотрудник, работник"},{"en":"inspiring","ipa":"/ɪnˈspaɪərɪŋ/","ru":"вдохновляющий"},{"en":"bachelor's degree","ipa":"/ˈbætʃələz dɪˌɡriː/","ru":"степень бакалавра, бакалавриат"},{"en":"master's degree","ipa":"/ˈmɑːstəz dɪˌɡriː/","ru":"степень магистра, магистратура"},{"en":"obligatory","ipa":"/əˈblɪɡətri/","ru":"обязательный"},{"en":"negotiate","ipa":"/nɪˈɡəʊʃieɪt/","ru":"вести переговоры, договариваться"},{"en":"be good with numbers","ipa":"/bi ˌɡʊd wɪð ˈnʌmbəz/","ru":"хорошо обращаться с числами"},{"en":"figures","ipa":"/ˈfɪɡəz/","ru":"цифры, показатели"},{"en":"calculations","ipa":"/ˌkælkjuˈleɪʃnz/","ru":"расчёты"},{"en":"hands-on experience","ipa":"/ˌhændz ɒn ɪkˈspɪəriəns/","ru":"практический опыт"},{"en":"job satisfaction","ipa":"/ˈdʒɒb ˌsætɪsfækʃn/","ru":"удовлетворённость работой"},{"en":"salary","ipa":"/ˈsæləri/","ru":"зарплата"},{"en":"gain experience","ipa":"/ˌɡeɪn ɪkˈspɪəriəns/","ru":"набираться опыта"},{"en":"burnout","ipa":"/ˈbɜːnaʊt/","ru":"выгорание"},{"en":"rest","ipa":"/rest/","ru":"отдыхать"},{"en":"recover / recharge","ipa":"/rɪˈkʌvə, ˌriːˈtʃɑːdʒ/","ru":"восстанавливаться (о человеке)","note":"Restore — «восстанавливать что-то» (здание, файл). О себе говорят recover или recharge."},{"en":"challenge","ipa":"/ˈtʃælɪndʒ/","ru":"сложная задача, вызов"},{"en":"face","ipa":"/feɪs/","ru":"столкнуться с, встретить лицом к лицу"},{"en":"blend in with the team","ipa":"/ˌblend ɪn wɪð ðə ˈtiːm/","ru":"вписаться в коллектив"},{"en":"lack of experience","ipa":"/ˌlæk əv ɪkˈspɪəriəns/","ru":"нехватка опыта"},{"en":"career expectations","ipa":"/kəˈrɪər ˌekspekˈteɪʃnz/","ru":"карьерные ожидания"},{"en":"newbie","ipa":"/ˈnjuːbi/","ru":"новичок","note":"Пишется newbie, а не newby."},{"en":"part-time","ipa":"/ˌpɑːt ˈtaɪm/","ru":"частичная занятость"},{"en":"precious experience","ipa":"/ˌpreʃəs ɪkˈspɪəriəns/","ru":"ценный опыт"},{"en":"advantage over your peers","ipa":"/ədˌvɑːntɪdʒ ˌəʊvə jɔː ˈpɪəz/","ru":"преимущество перед сверстниками"},{"en":"work for","ipa":"/ˈwɜːk fɔː/","ru":"работать на (кого-то)"}]},{"cat":"FOOD","ru":"Еда","items":[{"en":"time-consuming","ipa":"/ˈtaɪm kənˌsjuːmɪŋ/","ru":"отнимающий много времени"},{"en":"a waste of time","ipa":"/ə ˈweɪst əv ˈtaɪm/","ru":"пустая трата времени","note":"Обычно с артиклем: it's a waste of time."},{"en":"deliver","ipa":"/dɪˈlɪvə/","ru":"доставлять"},{"en":"variety","ipa":"/vəˈraɪəti/","ru":"разнообразие","note":"Конструкция: a variety of food — разнообразная еда. Прилагательное — various."},{"en":"add","ipa":"/æd/","ru":"добавлять"},{"en":"eat in","ipa":"/ˌiːt ˈɪn/","ru":"есть дома, готовить дома"},{"en":"eat out","ipa":"/ˌiːt ˈaʊt/","ru":"есть вне дома, ходить в кафе или ресторан"},{"en":"order","ipa":"/ˈɔːdə/","ru":"заказывать"},{"en":"serve","ipa":"/sɜːv/","ru":"подавать (еду)"},{"en":"healthy diet","ipa":"/ˌhelθi ˈdaɪət/","ru":"здоровое питание, здоровый рацион"},{"en":"additives","ipa":"/ˈædɪtɪvz/","ru":"пищевые добавки"},{"en":"treat somebody","ipa":"/ˈtriːt ˈsʌmbədi/","ru":"угостить, побаловать кого-то","note":"«Порадовать» — неточно. Конструкции: treat somebody to something (угостить чем-то), treat yourself (побаловать себя). Существительное a treat — лакомство, приятность."},{"en":"lift one's spirits","ipa":"/ˌlɪft wʌnz ˈspɪrɪts/","ru":"поднять настроение"},{"en":"junk food","ipa":"/ˈdʒʌŋk fuːd/","ru":"вредная еда, фастфуд"},{"en":"go on a diet","ipa":"/ˌɡəʊ ɒn ə ˈdaɪət/","ru":"сесть на диету"},{"en":"lose weight","ipa":"/ˌluːz ˈweɪt/","ru":"худеть, сбрасывать вес","note":"В конспекте losing weight — это форма с -ing. Базовая форма для заучивания: lose weight."},{"en":"cuisine","ipa":"/kwɪˈziːn/","ru":"кухня (кулинарная традиция страны)","note":"Кухня как комната — kitchen. Cuisine — только про стиль готовки: French cuisine."},{"en":"eating habits","ipa":"/ˈiːtɪŋ ˌhæbɪts/","ru":"пищевые привычки"},{"en":"producers","ipa":"/prəˈdjuːsəz/","ru":"производители","note":"Здесь множественное число. Один производитель — a producer."},{"en":"health-conscious","ipa":"/ˈhelθ ˌkɒnʃəs/","ru":"заботящийся о здоровье, следящий за здоровьем","note":"«Сознательные относительно здоровья» — калька. По-русски: следящий за здоровьем."},{"en":"watch what you eat","ipa":"/ˌwɒtʃ wɒt juː ˈiːt/","ru":"следить за тем, что ешь"},{"en":"follow a trend","ipa":"/ˌfɒləʊ ə ˈtrend/","ru":"следовать тренду","note":"Нужен артикль: follow a trend / following a trend. «Following trend» — ошибка."},{"en":"local cuisine","ipa":"/ˌləʊkl kwɪˈziːn/","ru":"местная кухня"},{"en":"canteen","ipa":"/kænˈtiːn/","ru":"столовая (на работе, в школе)"},{"en":"fine dining","ipa":"/ˌfaɪn ˈdaɪnɪŋ/","ru":"высокая кухня, дорогие рестораны с изысканной подачей"},{"en":"dish","ipa":"/dɪʃ/","ru":"блюдо"},{"en":"comfort food","ipa":"/ˈkʌmfət fuːd/","ru":"еда, которая успокаивает и утешает","note":"Не «еда, которую можно есть постоянно». Это простая еда из детства, к которой тянет, когда грустно или устал: мамин суп, картошка, макароны с сыром."},{"en":"sweets","ipa":"/swiːts/","ru":"сладости","note":"Sweet — прилагательное «сладкий». Сладости как еда: sweets (брит.) или candy (амер.)."},{"en":"eating disorders","ipa":"/ˈiːtɪŋ dɪsˌɔːdəz/","ru":"расстройства пищевого поведения","note":"Правильный термин — eating disorders. «Food disorders» носители не говорят."},{"en":"put on weight / gain weight","ipa":"/ˌpʊt ɒn ˈweɪt, ˌɡeɪn ˈweɪt/","ru":"набрать вес"}]},{"group":"Gateway B1+","cat":"BUILDING YOUR CONFIDENCE","ru":"Уверенность в себе","items":[{"en":"self-esteem","ipa":"/ˌself ɪˈstiːm/","ru":"самооценка","note":"Key concepts от репетитора, 25 Oct. My self-esteem is quite high because I have a good opinion of myself."},{"en":"objective / goal","ipa":"/əbˈdʒektɪv/, /ɡəʊl/","ru":"цель","note":"Key concepts от репетитора, 25 Oct. My objective is to pass all my exams with a high mark."},{"en":"proud (of)","ipa":"/praʊd/","ru":"гордый (чем-то)","note":"Key concepts от репетитора, 25 Oct. I was very proud of my school results last year."},{"en":"achievement","ipa":"/əˈtʃiːvmənt/","ru":"достижение","note":"Key concepts от репетитора, 25 Oct. Getting 10 out of 10 in every subject is a great achievement."},{"en":"confident","ipa":"/ˈkɒnfɪdənt/","ru":"уверенный в себе","note":"Из текста: Be confident in your own opinions, ideas and feelings."},{"en":"courage","ipa":"/ˈkʌrɪdʒ/","ru":"смелость"},{"en":"reduce stress","ipa":"/rɪˌdjuːs ˈstres/","ru":"снизить стресс","note":"Из текста: Exercise helps to reduce stress and to be healthier and happier."},{"en":"express (feelings)","ipa":"/ɪkˈspres/","ru":"выражать (чувства)"},{"en":"put pressure on someone","ipa":"/pʊt ˈpreʃə ɒn ˈsʌmwʌn/","ru":"давить на кого-то","note":"Из текста: Your friends may put pressure on you to agree."},{"en":"contribution","ipa":"/ˌkɒntrɪˈbjuːʃn/","ru":"вклад","note":"Из текста: Make a contribution."},{"en":"give someone a hand","ipa":"/ɡɪv ˈsʌmwʌn ə ˈhænd/","ru":"помочь кому-то","note":"Из текста: Give your parents a hand at home."},{"en":"be afraid of","ipa":"/bi əˈfreɪd əv/","ru":"бояться"},{"en":"raise","ipa":"/reɪz/","ru":"повышать, поднимать","note":"Из домашки (speech): teenagers can raise their self-esteem. Нужен предмет после глагола; rise без предмета: your self-esteem begins to rise."}]},{"group":"Gateway B1+","cat":"STATES AND ACTIONS","ru":"Глаголы состояния и действия","items":[{"en":"seem","ipa":"/siːm/","ru":"казаться","note":"Gateway B1+, States and Actions. Глагол состояния (of the senses), в Continuous не ставится. She seems happy today."},{"en":"sound","ipa":"/saʊnd/","ru":"звучать","note":"Gateway B1+, States and Actions. Глагол состояния (of the senses). That sounds like a great plan."},{"en":"stative verb","ipa":"/ˈsteɪtɪv vɜːb/","ru":"глагол состояния","note":"Gateway B1+, States and Actions. Описывает состояние, обычно без Continuous. I know the answer (не I'm knowing)."},{"en":"action verb","ipa":"/ˈækʃn vɜːb/","ru":"глагол действия","note":"Gateway B1+, States and Actions. Описывает действие, можно ставить в Continuous. I'm reading a book now."}]},{"group":"Gateway B1+","cat":"HABITS AND GOALS","ru":"Привычки и цели","items":[{"en":"self-confidence","ipa":"/ˌself ˈkɒnfɪdəns/","ru":"уверенность в себе","note":"Gateway B1+, Speaking and Vocabulary."},{"en":"adventurous","ipa":"/ədˈventʃərəs/","ru":"любящий приключения","note":"Gateway B1+, Speaking and Vocabulary."},{"en":"hobby","ipa":"/ˈhɒbi/","ru":"хобби"},{"en":"take up (a hobby)","ipa":"/teɪk ˈʌp/","ru":"начать заниматься (хобби)","note":"Is there a hobby you would like to take up?"},{"en":"a computer nerd","ipa":"/ə kəmˈpjuːtə nɜːd/","ru":"компьютерный «ботаник»"},{"en":"a computer scientist","ipa":"/ə kəmˈpjuːtə ˈsaɪəntɪst/","ru":"специалист по информатике"},{"en":"be / feel stuck","ipa":"/ˌbiː ˈstʌk, ˌfiːl ˈstʌk/","ru":"чувствовать, что застрял","note":"Gateway B1+, Unit 1, Useful vocabulary. I feel stuck at work and need a change."},{"en":"be / feel in a rut","ipa":"/ˌbiː ɪn ə ˈrʌt, ˌfiːl ɪn ə ˈrʌt/","ru":"быть в рутине, «в колее»","note":"Gateway B1+, Unit 1, Useful vocabulary. I'm in a rut: every day is exactly the same."},{"en":"follow in sb's footsteps","ipa":"/ˌfɒləʊ ɪn ˌsʌmbədiz ˈfʊtsteps/","ru":"пойти по чьим-то стопам","note":"Gateway B1+, Unit 1, Useful vocabulary. I want to follow in my father's footsteps and become a doctor."},{"en":"add a new habit","ipa":"/æd ə ˌnjuː ˈhæbɪt/","ru":"добавить новую привычку","note":"Gateway B1+, Unit 1, Useful vocabulary. I want to add a habit of planning my day."},{"en":"subtract a habit","ipa":"/səbˌtrækt ə ˈhæbɪt/","ru":"избавиться от привычки","note":"Gateway B1+, Unit 1, Useful vocabulary. I'd like to subtract the habit of checking my phone in bed."},{"en":"fly by (day, time)","ipa":"/ˌflaɪ ˈbaɪ/","ru":"пролетать (о времени)","note":"Gateway B1+, Unit 1, Useful vocabulary. The summer just flew by."},{"en":"memorable","ipa":"/ˈmemərəbl/","ru":"запоминающийся","note":"Gateway B1+, Unit 1, Useful vocabulary. It was a truly memorable holiday."},{"en":"want sth badly","ipa":"/ˌwɒnt ˈsʌmθɪŋ ˈbædli/","ru":"очень сильно хотеть что-то","note":"Gateway B1+, Unit 1, Useful vocabulary. I want this job badly."},{"en":"do sth from scratch","ipa":"/ˌduː ˈsʌmθɪŋ frəm ˈskrætʃ/","ru":"делать с нуля","note":"Gateway B1+, Unit 1, Useful vocabulary. She built her website from scratch."},{"en":"make sustainable changes","ipa":"/ˌmeɪk səˌsteɪnəbl ˈtʃeɪndʒɪz/","ru":"вносить устойчивые изменения","note":"Gateway B1+, Unit 1, Useful vocabulary. Small steps help you make sustainable changes."},{"en":"give sth a shot (Give it a shot!)","ipa":"/ˌɡɪv ˈsʌmθɪŋ ə ˈʃɒt/","ru":"попробовать, дать чему-то шанс","note":"Gateway B1+, Unit 1, Useful vocabulary. I've never tried climbing, but I'll give it a shot!"}]},{"group":"Gateway B1+","cat":"CHARACTER AND BEHAVIOUR","ru":"Характер и поведение","items":[{"en":"nasty","ipa":"/ˈnɑːsti/","ru":"неприятный, противный, злой","note":"Gateway B1+."},{"en":"mate","ipa":"/meɪt/","ru":"приятель, друг","note":"Gateway B1+."},{"en":"says nasty things about you","ipa":"/sez ˈnɑːsti θɪŋz əˈbaʊt juː/","ru":"говорит о тебе гадости","note":"Gateway B1+, выражение из задания."},{"en":"behaves like a child","ipa":"/bɪˈheɪvz laɪk ə ˈtʃaɪld/","ru":"ведёт себя как ребёнок","note":"Gateway B1+, выражение из задания."},{"en":"capable of doing something","ipa":"/ˈkeɪpəbl əv ˈduːɪŋ ˈsʌmθɪŋ/","ru":"способный что-либо сделать","note":"Gateway B1+, выражение из задания."}, {"en": "stingy", "ipa": "/ˈstɪndʒi/", "ru": "жадный, скупой", "note": "He is too stingy to buy his friends a coffee. — Он слишком жадный, чтобы купить друзьям кофе."},{"en":"stubborn","ipa":"/ˈstʌbən/","ru":"упрямый, упёртый","note":"He is too stubborn to admit mistakes. — Он слишком упрям, чтобы признавать ошибки."}]},{"group":"Gateway B1+","cat":"PLANS AND ARRANGEMENTS","ru":"Планы и договорённости","items":[{"en":"refer to","ipa":"/rɪˈfɜː(r) tə/","ru":"относиться к; обозначать","note":"Gateway B1+. The verb refers to the future. — Глагол относится к будущему."},{"en":"forward","ipa":"/ˈfɔːwəd/","ru":"вперёд","note":"Gateway B1+. Move forward. — Двигайся вперёд."},{"en":"look forward to something","ipa":"/ˌlʊk ˈfɔːwəd tə ˈsʌmθɪŋ/","ru":"ждать чего-то с нетерпением","note":"Gateway B1+. I'm really looking forward to it. — Я очень этого жду."},{"en":"find out","ipa":"/ˌfaɪnd ˈaʊt/","ru":"выяснить, узнать","note":"Gateway B1+. I'm finding out about Rio. — Я узнаю информацию о Рио."},{"en":"arrangements","ipa":"/əˈreɪndʒmənts/","ru":"договорённости; приготовления","note":"Gateway B1+. We've made all the arrangements. — Мы всё организовали."},{"en":"have booked","ipa":"/həv ˈbʊkt/","ru":"уже забронировали","note":"Gateway B1+. They have booked a tennis court. — Они забронировали теннисный корт."},{"en":"stick (about changes and habits)","ipa":"/stɪk/","ru":"закрепляться, сохраняться надолго","note":"Gateway B1+. Small changes are more likely to stick. — Небольшие изменения чаще закрепляются."},{"en":"small, sustainable changes","ipa":"/smɔːl səˈsteɪnəbl ˈtʃeɪndʒɪz/","ru":"небольшие изменения, которые можно поддерживать долго","note":"Gateway B1+. Make small, sustainable changes. — Вноси небольшие изменения, которых сможешь придерживаться."}]},{"group":"Gateway B1+","cat":"NEWS AND EVENTS","ru":"Новости и события","items":[{"en":"newsreader","ipa":"/ˈnjuːzriːdə(r)/","ru":"ведущий новостей, диктор","note":"Gateway B1+. The newsreader is in the studio. — Ведущий новостей находится в студии."},{"en":"spot","ipa":"/spɒt/","ru":"место, точка; также пятно","note":"Gateway B1+. This is a good spot. — Это хорошее место."},{"en":"on the spot","ipa":"/ɒn ðə ˈspɒt/","ru":"на месте, на месте событий","note":"Gateway B1+. Reporters are on the spot. — Корреспонденты находятся на месте событий."},{"en":"nearly","ipa":"/ˈnɪəli/","ru":"почти","note":"Gateway B1+. She's nearly there. — Она почти у цели."},{"en":"tax / taxes","ipa":"/tæks/, /ˈtæksɪz/","ru":"налог / налоги","note":"Gateway B1+. Taxes are going up. — Налоги повышаются."},{"en":"riot","ipa":"/ˈraɪət/","ru":"бунт, массовые беспорядки","note":"Gateway B1+. The riot isn't over yet. — Беспорядки ещё не закончились."},{"en":"world trade","ipa":"/ˌwɜːld ˈtreɪd/","ru":"мировая торговля","note":"Gateway B1+. Talks on world trade. — Переговоры о мировой торговле."},{"en":"talks","ipa":"/tɔːks/","ru":"переговоры","note":"Gateway B1+. The talks begin tomorrow. — Переговоры начинаются завтра."},{"en":"at noon","ipa":"/ət ˈnuːn/","ru":"в полдень, в 12 часов дня","note":"Gateway B1+. The ceremony starts at noon. — Церемония начинается в полдень."},{"en":"take off","ipa":"/ˌteɪk ˈɒf/","ru":"взлетать","note":"Gateway B1+. The plane is about to take off. — Самолёт вот-вот взлетит."}]},{"cat":"IDIOMS","ru":"Идиомы","group":"Gateway B1+","items":[{"en":"like a fish out of water","ipa":"/ˌlaɪk ə ˌfɪʃ aʊt əv ˈwɔːtə(r)/","ru":"не в своей тарелке, чувствовать себя не на месте","note":"Gateway B1+, олимпиадное задание (idioms). At the formal party in jeans, I felt like a fish out of water."},{"en":"jazz sth up","ipa":"/ˌdʒæz ˈsʌmθɪŋ ˈʌp/","ru":"оживить, сделать ярче","note":"Gateway B1+, олимпиадное задание (idioms). Let's jazz up the presentation with some photos."},{"en":"in the blink of an eye","ipa":"/ɪn ðə ˌblɪŋk əv ən ˈaɪ/","ru":"в мгновение ока, очень быстро","note":"Gateway B1+, олимпиадное задание (idioms). The bus was gone in the blink of an eye."},{"en":"teething problems","ipa":"/ˈtiːðɪŋ ˌprɒbləmz/","ru":"«детские болезни», трудности на начальном этапе","note":"Gateway B1+, олимпиадное задание (idioms). Every new restaurant has teething problems in its first month."},{"en":"a tall order","ipa":"/ə ˌtɔːl ˈɔːdə(r)/","ru":"трудная задача, слишком большая просьба","note":"Gateway B1+, олимпиадное задание (idioms). Winning the league in his first season would be a tall order."},{"en":"like shooting fish in a barrel","ipa":"/ˌlaɪk ˌʃuːtɪŋ ˈfɪʃ ɪn ə ˈbærəl/","ru":"проще простого","note":"Gateway B1+, олимпиадное задание (idioms). For her, the quiz was like shooting fish in a barrel."},{"en":"a shoulder to cry on","ipa":"/ə ˌʃəʊldə tə ˈkraɪ ɒn/","ru":"тот, кто выслушает и утешит","note":"Gateway B1+, олимпиадное задание (idioms). Everyone needs a friend who can be a shoulder to cry on."},{"en":"like a broken record","ipa":"/ˌlaɪk ə ˌbrəʊkən ˈrekɔːd/","ru":"твердить одно и то же, как заезженная пластинка","note":"Gateway B1+, олимпиадное задание (idioms). Sorry to sound like a broken record, but please tidy your room."}]},{"cat":"NEGATIVE PREFIXES","ru":"Отрицательные приставки","group":"Gateway B1+","items":[{"en":"believable — unbelievable","ipa":"/bɪˈliːvəbl/, /ˌʌnbɪˈliːvəbl/","ru":"правдоподобный, такой, которому можно поверить — невероятный, неправдоподобный","note":"Gateway B1+, negative prefixes."},{"en":"valid — invalid","ipa":"/ˈvælɪd/, /ɪnˈvælɪd/","ru":"действительный — недействительный","note":"Gateway B1+, negative prefixes. The tickets are invalid, you haven't clipped them. В ДЗ была опечатка: invvalid."},{"en":"advantage — disadvantage","ipa":"/ədˈvɑːntɪdʒ/, /ˌdɪsədˈvɑːntɪdʒ/","ru":"преимущество — недостаток","note":"Gateway B1+, negative prefixes. The cost of commuting to work is the only disadvantage for me."},{"en":"satisfied — dissatisfied","ipa":"/ˈsætɪsfaɪd/, /dɪsˈsætɪsfaɪd/","ru":"довольный — недовольный","note":"Gateway B1+, negative prefixes. If your customer is dissatisfied, they won't do repeat business with you. В ДЗ была опечатка: unsatisfield. Стандарт: dissatisfied."},{"en":"reliable — unreliable","ipa":"/rɪˈlaɪəbl/, /ˌʌnrɪˈlaɪəbl/","ru":"надёжный — ненадёжный","note":"Gateway B1+, negative prefixes. Our supplier has proven to be unreliable, we need to find a new one."},{"en":"employed — unemployed","ipa":"/ɪmˈplɔɪd/, /ˌʌnɪmˈplɔɪd/","ru":"трудоустроенный — безработный","note":"Gateway B1+, negative prefixes. Are there many unemployed people in your country?"},{"en":"mortal — immortal","ipa":"/ˈmɔːtl/, /ɪˈmɔːtl/","ru":"смертный — бессмертный","note":"Gateway B1+, negative prefixes. Fairy tale characters are often depicted as immortal."},{"en":"familiar — unfamiliar","ipa":"/fəˈmɪliə(r)/, /ˌʌnfəˈmɪliə(r)/","ru":"знакомый — незнакомый","note":"Gateway B1+, negative prefixes. I'm unfamiliar with this system. В ДЗ была опечатка: unfamilliar."},{"en":"curable — incurable","ipa":"/ˈkjʊərəbl/, /ɪnˈkjʊərəbl/","ru":"излечимый — неизлечимый","note":"Gateway B1+, negative prefixes. This is a rare and incurable disease."},{"en":"relevant — irrelevant","ipa":"/ˈreləvənt/, /ɪˈreləvənt/","ru":"относящийся к делу или теме, уместный — не относящийся к делу, неуместный","note":"Gateway B1+, negative prefixes. В ДЗ было unrelevant."},{"en":"behaves — misbehaves","ipa":"/bɪˈheɪvz/, /ˌmɪsbɪˈheɪvz/","ru":"ведёт себя — плохо себя ведёт","note":"Gateway B1+, negative prefixes. Jeremy often misbehaves to get people's attention. В ДЗ было unbehaves. Для глагола нужен mis-."},{"en":"fortunately — unfortunately","ipa":"/ˈfɔːtʃənətli/, /ʌnˈfɔːtʃənətli/","ru":"к счастью — к сожалению","note":"Gateway B1+, negative prefixes. Unfortunately, it was impossible to talk her out of doing that."},{"en":"interpret — misinterpret","ipa":"/ɪnˈtɜːprɪt/, /ˌmɪsɪnˈtɜːprɪt/","ru":"истолковывать — неверно истолковать","note":"Gateway B1+, negative prefixes. Don't misinterpret things you are unwilling to admit! В ДЗ было uninterpret. Для глагола нужен mis-."},{"en":"willing — unwilling","ipa":"/ˈwɪlɪŋ/, /ʌnˈwɪlɪŋ/","ru":"готовый, согласный — не желающий, не готовый","note":"Gateway B1+, negative prefixes. Don't misinterpret things you are unwilling to admit!"},{"en":"secure — insecure","ipa":"/sɪˈkjʊə(r)/, /ˌɪnsɪˈkjʊə(r)/","ru":"чувствующий себя в безопасности, уверенный — неуверенный в себе, небезопасный","note":"Gateway B1+, negative prefixes. I don't think he feels safe, he seems very insecure."},{"en":"conscious — unconscious","ipa":"/ˈkɒnʃəs/, /ʌnˈkɒnʃəs/","ru":"в сознании — без сознания","note":"Gateway B1+, negative prefixes. When the ambulance arrived, the man was unconscious."},{"en":"governmental — non-governmental","ipa":"/ˌɡʌvnˈmentl/, /ˌnɒn ɡʌvnˈmentl/","ru":"правительственный — неправительственный","note":"Gateway B1+, negative prefixes. They are known as the first non-governmental television company in our country. В ДЗ было ungovermetal. Нужен non- и дефис."},{"en":"literate — illiterate","ipa":"/ˈlɪtərət/, /ɪˈlɪtərət/","ru":"грамотный — неграмотный","note":"Gateway B1+, negative prefixes. There are still so many illiterate people nowadays."},{"en":"appear — disappear","ipa":"/əˈpɪə(r)/, /ˌdɪsəˈpɪə(r)/","ru":"казаться; появляться — исчезать, пропадать","note":"Gateway B1+, negative prefixes, States and Actions. В значении «казаться» глагол состояния: He appears to be tired. В значении «появляться» глагол действия. Justin disappeared without saying a word to his friends."},{"en":"profit — non-profit","ipa":"/ˈprɒfɪt/, /ˌnɒn ˈprɒfɪt/","ru":"прибыль — некоммерческий","note":"Gateway B1+, negative prefixes. We are a small non-profit organization."},{"en":"obedient — disobedient","ipa":"/əˈbiːdiənt/, /ˌdɪsəˈbiːdiənt/","ru":"послушный — непослушный","note":"Gateway B1+, negative prefixes. Their kids are so impolite and disobedient. В ДЗ было unobedient. Нужен dis-."},{"en":"able — unable","ipa":"/ˈeɪbl/, /ʌnˈeɪbl/","ru":"способный, могущий — неспособный, не могущий","note":"Gateway B1+, negative prefixes. We were unable to cope with so much work."},{"en":"mature — immature","ipa":"/məˈtʃʊə(r)/, /ˌɪməˈtʃʊə(r)/","ru":"зрелый, взрослый — незрелый, ребячливый","note":"Gateway B1+, negative prefixes."},{"en":"honest — dishonest","ipa":"/ˈɒnɪst/, /dɪsˈɒnɪst/","ru":"честный — нечестный","note":"Gateway B1+, negative prefixes."},{"en":"rational — irrational","ipa":"/ˈræʃnəl/, /ɪˈræʃnəl/","ru":"рациональный, разумный — неразумный, иррациональный","note":"Gateway B1+, negative prefixes."},{"en":"kind — unkind","ipa":"/kaɪnd/, /ʌnˈkaɪnd/","ru":"добрый — недобрый, недоброжелательный","note":"Gateway B1+, negative prefixes."},{"en":"grateful — ungrateful","ipa":"/ˈɡreɪtfl/, /ʌnˈɡreɪtfl/","ru":"благодарный — неблагодарный","note":"Gateway B1+, negative prefixes."},{"en":"capable — incapable","ipa":"/ˈkeɪpəbl/, /ɪnˈkeɪpəbl/","ru":"способный — неспособный (incapable of)","note":"Gateway B1+, negative prefixes."},{"en":"decent — indecent","ipa":"/ˈdiːsnt/, /ɪnˈdiːsnt/","ru":"порядочный, приличный — неприличный, непристойный","note":"Gateway B1+, negative prefixes."},{"en":"sufficient — insufficient","ipa":"/səˈfɪʃnt/, /ˌɪnsəˈfɪʃnt/","ru":"достаточный — недостаточный","note":"Gateway B1+, negative prefixes."}]},{"cat":"CLOTHES AND FASHION","ru":"Одежда и мода","group":"Gateway B1+","items":[{"en":"awe","ipa":"/ɔː/","ru":"трепет, благоговение","note":"От awe образованы awful и awesome. С урока."},{"en":"awful","ipa":"/ˈɔːfl/","ru":"ужасный"},{"en":"awesome","ipa":"/ˈɔːsəm/","ru":"потрясающий, классный"},{"en":"be in fashion / be out of fashion","ipa":"/bi ɪn ˈfæʃn/, /bi ˌaʊt əv ˈfæʃn/","ru":"быть в моде / выйти из моды","note":"Gateway B1+, Style Trial Quiz."},{"en":"shallow","ipa":"/ˈʃæləʊ/","ru":"поверхностный","note":"Gateway B1+, Style Trial Quiz. Про человека: интересуется только внешним."},{"en":"vain","ipa":"/veɪn/","ru":"тщеславный","note":"Gateway B1+, Style Trial Quiz."},{"en":"down-to-earth","ipa":"/ˌdaʊn tu ˈɜːθ/","ru":"приземлённый, практичный, простой в общении","note":"Gateway B1+, Style Trial Quiz."},{"en":"carefree","ipa":"/ˈkeəfriː/","ru":"беззаботный","note":"Gateway B1+, Style Trial Quiz."},{"en":"easy-going","ipa":"/ˌiːzi ˈɡəʊɪŋ/","ru":"спокойный, лёгкий в общении","note":"Gateway B1+, Style Trial Quiz."},{"en":"rebellious","ipa":"/rɪˈbeljəs/","ru":"бунтарский, непокорный","note":"Gateway B1+, Style Trial Quiz."},{"en":"blouse","ipa":"/blaʊz/","ru":"блузка"},{"en":"dark suit","ipa":"/ˌdɑːk ˈsuːt/","ru":"тёмный костюм"},{"en":"denim jacket","ipa":"/ˈdenɪm ˌdʒækɪt/","ru":"джинсовая куртка"},{"en":"faded jeans","ipa":"/ˌfeɪdɪd ˈdʒiːnz/","ru":"выцветшие джинсы"},{"en":"fleece","ipa":"/fliːs/","ru":"флисовая кофта"},{"en":"leggings","ipa":"/ˈleɡɪŋz/","ru":"легинсы, лосины"},{"en":"sweatshirt","ipa":"/ˈswetʃɜːt/","ru":"свитшот"},{"en":"waistcoat","ipa":"/ˈweɪskəʊt/","ru":"жилет"},{"en":"ankle boots","ipa":"/ˌæŋkl ˈbuːts/","ru":"ботильоны, ботинки по щиколотку"},{"en":"bangles","ipa":"/ˈbæŋɡlz/","ru":"браслеты (жёсткие, без застёжки)"},{"en":"beanie","ipa":"/ˈbiːni/","ru":"вязаная шапка"},{"en":"high heels","ipa":"/ˌhaɪ ˈhiːlz/","ru":"туфли на высоком каблуке"},{"en":"leather belt","ipa":"/ˌleðə ˈbelt/","ru":"кожаный ремень"},{"en":"necklace","ipa":"/ˈnekləs/","ru":"ожерелье, цепочка"},{"en":"silk tie","ipa":"/ˌsɪlk ˈtaɪ/","ru":"шёлковый галстук"},{"en":"vintage sunglasses","ipa":"/ˌvɪntɪdʒ ˈsʌŋɡlɑːsɪz/","ru":"винтажные солнечные очки"},{"en":"underwear","ipa":"/ˈʌndəweə/","ru":"нижнее бельё","note":"Gateway B1+, Icons of Fashion."},{"en":"fabric","ipa":"/ˈfæbrɪk/","ru":"ткань, материя","note":"Gateway B1+, Icons of Fashion."},{"en":"garment","ipa":"/ˈɡɑːmənt/","ru":"предмет одежды (формальное слово)","note":"Gateway B1+, Icons of Fashion. В тексте garments — мн. число."},{"en":"iconic","ipa":"/aɪˈkɒnɪk/","ru":"культовый, легендарный","note":"Gateway B1+, Icons of Fashion."},{"en":"unisex","ipa":"/ˈjuːnɪseks/","ru":"унисекс, для мужчин и женщин","note":"Gateway B1+, Icons of Fashion."},{"en":"tailor","ipa":"/ˈteɪlə/","ru":"портной","note":"Gateway B1+, Icons of Fashion."},{"en":"fast-drying","ipa":"/ˌfɑːst ˈdraɪɪŋ/","ru":"быстросохнущий","note":"Gateway B1+, Icons of Fashion."},{"en":"short-sleeved","ipa":"/ˌʃɔːt ˈsliːvd/","ru":"с коротким рукавом","note":"Gateway B1+, Icons of Fashion."},{"en":"hard-wearing","ipa":"/ˌhɑːd ˈweərɪŋ/","ru":"прочный, износостойкий","note":"Gateway B1+, Icons of Fashion."},{"en":"brightly-coloured","ipa":"/ˌbraɪtli ˈkʌləd/","ru":"ярко окрашенный, яркий","note":"Gateway B1+, Icons of Fashion."},{"en":"cutting-edge","ipa":"/ˌkʌtɪŋ ˈedʒ/","ru":"передовой, новейший","note":"Gateway B1+, Icons of Fashion."},{"en":"multi-purpose","ipa":"/ˌmʌlti ˈpɜːpəs/","ru":"многоцелевой, универсальный","note":"Gateway B1+, Icons of Fashion."},{"en":"left-handed","ipa":"/ˌleft ˈhændɪd/","ru":"левша, левосторонний","note":"Gateway B1+, составное прилагательное."},{"en":"right-handed","ipa":"/ˌraɪt ˈhændɪd/","ru":"правша, правосторонний","note":"Gateway B1+, составное прилагательное."},{"en":"pale-skinned","ipa":"/ˌpeɪl ˈskɪnd/","ru":"бледнокожий, со светлой кожей","note":"Gateway B1+, составное прилагательное."},{"en":"lighter-skinned","ipa":"/ˌlaɪtə ˈskɪnd/","ru":"с более светлой кожей","note":"Gateway B1+, составное прилагательное."},{"en":"red-headed","ipa":"/ˌred ˈhedɪd/","ru":"рыжеволосый","note":"Gateway B1+, составное прилагательное."},{"en":"short-sighted","ipa":"/ˌʃɔːt ˈsaɪtɪd/","ru":"близорукий","note":"Gateway B1+, составное прилагательное."},{"en":"tightly","ipa":"/ˈtaɪtli/","ru":"плотно, туго","note":"Gateway B1+, Icons of Fashion. В тексте: fits tightly to the body."},{"en":"woollen","ipa":"/ˈwʊlən/","ru":"шерстяной","note":"Gateway B1+, Icons of Fashion. Британское написание; в США woolen."},{"en":"caps","ipa":"/kæps/","ru":"кепки, шапки с козырьком","note":"Gateway B1+."},{"en":"earring","ipa":"/ˈɪərɪŋ/","ru":"серьга, серёжка","note":"Gateway B1+."},{"en":"further","ipa":"/ˈfɜːðə/","ru":"дальше, далее; дополнительный","note":"Gateway B1+. Сравнительная степень от far."},{"en":"storekeeper","ipa":"/ˈstɔːkiːpə/","ru":"владелец магазина, лавочник","note":"Gateway B1+. Американский вариант; в британском чаще shopkeeper."}]},{"cat":"RELATIONSHIP PHRASES","ru":"Фразы об отношениях","group":"Gateway B1+","items":[{"en":"be there for somebody","ru":"быть рядом и поддерживать кого-то"},{"en":"get on well","ru":"хорошо ладить"},{"en":"fall out","ru":"поссориться"},{"en":"have a lot in common","ru":"иметь много общего"},{"en":"lose touch with somebody","ru":"потерять связь с кем-то"},{"en":"hang out with somebody","ru":"проводить время с кем-то"},{"en":"to defriend somebody","ru":"удалить кого-то из друзей в соцсети"}]},{"cat":"WORDS TO LEARN","ru":"Слова для изучения","group":"Gateway B1+","items":[{"en":"launch","ipa":"/lɔːntʃ/","ru":"запускать, выпускать","note":"to launch a currency — ввести в обращение валюту; to launch a product — выпустить продукт на рынок."},{"en":"a currency","ipa":"/ə ˈkʌrənsi/","ru":"валюта","note":"The euro is a currency used in many European countries. — Евро — валюта, которой пользуются во многих европейских странах."},{"en":"alarm","ipa":"/əˈlɑːm/","ru":"тревога; встревожить","note":"Из скриншотов 25.11.2026"},{"en":"wrinkled","ipa":"/ˈrɪŋkld/","ru":"морщинистый, помятый","note":"Из скриншотов 25.11.2026"},{"en":"extremely frightened","ipa":"/ɪkˈstriːmli ˈfraɪtnd/","ru":"крайне напуганный","note":"Из скриншотов 25.11.2026"},{"en":"fabulously","ipa":"/ˈfæbjələsli/","ru":"невероятно, потрясающе","note":"Из скриншотов 25.11.2026"},{"en":"surgeries","ipa":"/ˈsɜːdʒəriz/","ru":"операции (хирургические)","note":"Из скриншотов 25.11.2026"},{"en":"superbly","ipa":"/suːˈpɜːbli/","ru":"превосходно, великолепно","note":"Из скриншотов 25.11.2026"},{"en":"a decade","ipa":"/ə ˈdekeɪd/","ru":"десятилетие","note":"Из скриншотов 25.11.2026. В тексте «for a decade» (слово before скрыто на скриншоте)"},{"en":"shockingly","ipa":"/ˈʃɒkɪŋli/","ru":"ужасающе, шокирующе","note":"Из скриншотов 25.11.2026"},{"en":"odd","ipa":"/ɒd/","ru":"странный; нечётный","note":"Из скриншотов 25.11.2026"},{"en":"odd faces","ipa":"/ɒd ˈfeɪsɪz/","ru":"странные лица","note":"Из скриншотов 25.11.2026. На скриншоте написано слитно «oddfaces»"}, {"en": "beneath", "ipa": "/bɪˈniːθ/", "ru": "под, ниже", "note": "The ground beneath our feet was wet. — Земля под нашими ногами была мокрой."}, {"en": "poorly", "ipa": "/ˈpɔːli/", "ru": "плохо; нездоровый", "note": "The room was poorly lit. — Комната была плохо освещена."}, {"en": "hike", "ipa": "/haɪk/", "ru": "поход пешком; идти в поход", "note": "We went on a long hike in the mountains. — Мы ходили в долгий поход в горы."}, {"en": "to notice", "ipa": "/tə ˈnəʊtɪs/", "ru": "замечать", "note": "Did you notice anything strange? — Ты заметил что-нибудь странное?"}, {"en": "straightaway", "ipa": "/ˌstreɪtəˈweɪ/", "ru": "сразу же, немедленно", "note": "I knew straightaway that something was wrong. — Я сразу понял, что что-то не так."}, {"en": "miserable", "ipa": "/ˈmɪzrəbl/", "ru": "несчастный; жалкий, унылый", "note": "I felt miserable all day. — Весь день я чувствовал себя несчастным."}, {"en": "conversation", "ipa": "/ˌkɒnvəˈseɪʃn/", "ru": "разговор, беседа", "note": "We had a long conversation about our plans. — У нас был долгий разговор о наших планах."}, {"en": "moisture", "ipa": "/ˈmɔɪstʃə(r)/", "ru": "влага", "note": "Plants take moisture from the soil. — Растения берут влагу из почвы."}, {"en": "to divert", "ipa": "/tə daɪˈvɜːt/", "ru": "перенаправлять; отвлекать", "note": "The police had to divert the traffic. — Полиции пришлось направить транспорт в объезд."}, {"en": "all year round", "ipa": "/ɔːl ˌjɪə ˈraʊnd/", "ru": "круглый год", "note": "The park is open all year round. — Парк открыт круглый год."},{"en":"deaf","ipa":"/def/","ru":"глухой","note":"My grandfather is a bit deaf. — Мой дедушка немного глуховат."},{"en":"a dozen","ipa":"/ə ˈdʌzn/","ru":"дюжина (12)","note":"I bought a dozen eggs. — Я купил дюжину яиц."},{"en":"to hire","ipa":"/tə ˈhaɪə(r)/","ru":"нанимать; брать напрокат","note":"We can hire bikes for the day. — Мы можем взять велосипеды напрокат на день."},{"en":"description","ipa":"/dɪˈskrɪpʃn/","ru":"описание","note":"Can you give me a description of him? — Можешь описать его?"},{"en":"suddenly","ipa":"/ˈsʌdənli/","ru":"вдруг, внезапно","note":"Suddenly, the lights went out. — Вдруг погас свет."},{"en":"to piss someone off","ipa":"/tə ˌpɪs ˌsʌmwʌn ˈɒf/","ru":"злить, бесить кого-то","note":"Грубоватое разговорное, не для экзамена и учителя (нейтрально: to annoy). His jokes really piss me off. — Его шутки меня жутко бесят."},{"en":"distinction","ipa":"/dɪˈstɪŋkʃn/","ru":"различие","note":"There is a clear distinction between the two words. — Между этими двумя словами есть чёткое различие."},{"en":"tangerine","ipa":"/ˌtændʒəˈriːn/","ru":"мандарин","note":"She peeled a tangerine. — Она почистила мандарин."},{"en":"inspiration","ipa":"/ˌɪnspəˈreɪʃn/","ru":"вдохновение","note":"Nature is a source of inspiration for me. — Природа для меня источник вдохновения."},{"en":"to contaminate","ipa":"/tə kənˈtæmɪneɪt/","ru":"загрязнять","note":"Chemicals can contaminate the water. — Химикаты могут загрязнить воду."},{"en":"hive","ipa":"/haɪv/","ru":"улей","note":"The bees returned to the hive. — Пчёлы вернулись в улей. Не путать с hire."},{"en":"regardless","ipa":"/rɪˈɡɑːdləs/","ru":"несмотря ни на что","note":"We'll go regardless of the weather. — Мы пойдём независимо от погоды."},{"en":"currently / presently","ipa":"/ˈkʌrəntli / ˈprezntli/","ru":"в настоящее время","note":"He is currently living in London. — Сейчас он живёт в Лондоне. В британском английском presently также значит «скоро»."},{"en":"to evict","ipa":"/tu ɪˈvɪkt/","ru":"выселять","note":"The landlord decided to evict them. — Хозяин жилья решил их выселить."},{"en":"multiple","ipa":"/ˈmʌltɪpl/","ru":"несколько, многочисленные","note":"I tried multiple times. — Я пробовал несколько раз."},{"en":"to tackle","ipa":"/tə ˈtækl/","ru":"взяться (за проблему, задачу)","note":"It's time to tackle this problem. — Пора взяться за эту проблему."},{"en":"to suppose","ipa":"/tə səˈpəʊz/","ru":"предполагать","note":"I suppose you're right. — Полагаю, ты прав."},{"en":"several","ipa":"/ˈsevrəl/","ru":"несколько","note":"I've been there several times. — Я был там несколько раз."},{"en":"scissors","ipa":"/ˈsɪzəz/","ru":"ножницы","note":"Всегда во множественном числе: these scissors are sharp (эти ножницы острые); a pair of scissors — одни ножницы."},{"en":"approach","ipa":"/əˈprəʊtʃ/","ru":"подход; приближаться","note":"We need a new approach. — Нам нужен новый подход."},{"en":"evidence","ipa":"/ˈevɪdəns/","ru":"доказательства, улики","note":"There is no evidence. — Доказательств нет. Неисчисляемое: без an и без -s; одно доказательство — a piece of evidence."},{"en":"victim","ipa":"/ˈvɪktɪm/","ru":"жертва, пострадавший","note":"He was a victim of a crime. — Он стал жертвой преступления."},{"en":"simultaneously","ipa":"/ˌsɪmlˈteɪniəsli/","ru":"одновременно","note":"The two events happened simultaneously. — Два события произошли одновременно."},{"en":"cumbersomeness","ipa":"/ˈkʌmbəsəmnəs/","ru":"громоздкость, неудобство","note":"Редкое слово; чаще говорят cumbersome (громоздкий, неудобный). The suitcase is too cumbersome. — Чемодан слишком громоздкий."},{"en":"eternity","ipa":"/ɪˈtɜːnəti/","ru":"вечность","note":"I waited for an eternity. — Я ждал целую вечность."},{"en":"grip","ipa":"/ɡrɪp/","ru":"крепко держать, сжимать; хватка","note":"She gripped my hand. — Она крепко сжала мою руку."},{"en":"necessity","ipa":"/nəˈsesəti/","ru":"необходимость","note":"Water is a basic necessity. — Вода — это предмет первой необходимости."},{"en":"to anticipate","ipa":"/tu ænˈtɪsɪpeɪt/","ru":"предвидеть, ожидать","note":"We didn't anticipate any problems. — Мы не ожидали никаких проблем."},{"en":"range","ipa":"/reɪndʒ/","ru":"диапазон; ассортимент","note":"The shop sells a wide range of products. — В магазине широкий ассортимент товаров."},{"en":"to settle","ipa":"/tə ˈsetl/","ru":"поселиться; уладить","note":"They settled in London. — Они поселились в Лондоне. to settle a dispute — уладить спор."},{"en":"pattern","ipa":"/ˈpætn/","ru":"закономерность, шаблон; узор","note":"Scientists look for patterns in the data. — Учёные ищут закономерности в данных."},{"en":"to recognize","ipa":"/tə ˈrekəɡnaɪz/","ru":"узнавать; признавать","note":"I didn't recognize him. — Я его не узнал. Британское написание — recognise."}]}]}</script>
@@ -1000,6 +1060,35 @@ store.lastDay ||= 0;
 
 function save(){ try{ storage.setItem(LS, JSON.stringify(store)); }catch(e){} }
 
+/* ================= МОИ СЛОВА НА ПОВТОРЕНИЕ =================
+   store.again: ключ — english в нижнем регистре, значение — копия слова,
+   поэтому сюда попадают слова из любого раздела, не только из уроков по дням.
+   Убирается слово только кнопкой «Знаю» в «Повторить», крестиком или «Убрать». */
+const againKey = en => String(en).trim().toLowerCase();
+function againHas(en){ return Object.prototype.hasOwnProperty.call(store.again, againKey(en)); }
+function againAdd(w){
+  if(againHas(w.en)) return;
+  store.again[againKey(w.en)] = {en:w.en, ipa:w.ipa||'', ru:w.ru, at:Date.now()};
+  if(WORDMAP[w.en] && !store.srs[w.en]) store.srs[w.en] = {box:0, due:today()};   // и в письменную проверку
+  save(); updateBadge(); againMark(w.en);
+}
+function againRemove(en){
+  delete store.again[againKey(en)];
+  Object.keys(store.srs).forEach(k=>{ if(againKey(k)===againKey(en)) delete store.srs[k]; });
+  save(); updateBadge(); againMark(en);
+}
+function againList(){ return Object.values(store.again).sort((a,b)=>(b.at||0)-(a.at||0)); }
+function againMark(en){
+  document.querySelectorAll('[data-rv]').forEach(el=>{
+    if(el.dataset.rv === againKey(en)) el.classList.toggle('inrv', againHas(en));
+  });
+}
+/* Нажатие на слово: добавить в «Повторить» и показать подсказку с кнопкой отмены. */
+function againTap(el, w){
+  againAdd(w);
+  showPopup(el, w);
+}
+
 let cur = Math.min(store.lastDay, SCHED.length-1);
 let mode = 'learn';
 let lastPractice = 'flashcards';
@@ -1041,6 +1130,7 @@ function renderStreak(){
 const SRS_INT = [0,1,3,7];
 function srsWrong(en){
   if(!WORDMAP[en]) return;
+  againAdd(WORDMAP[en]);
   store.srs[en] = {box:0, due:today()};
   save(); updateBadge();
 }
@@ -1057,7 +1147,7 @@ function dueList(){
   return Object.keys(store.srs).filter(k=>store.srs[k].due<=t && WORDMAP[k]);
 }
 function updateBadge(){
-  const n = dueList().length;
+  const n = Object.keys(store.again).length;
   document.getElementById('srsBadge').textContent = n || '';
 }
 
@@ -1158,12 +1248,27 @@ function showPopup(el, word){
   if(left + pw > window.innerWidth - 16) left = window.innerWidth - pw - 16;
   popup.style.left = left+'px';
   popup.style.top = top+'px';
+  popWord = word;
+  popRender();
   popup.classList.add('show');
   clearTimeout(popTimer);
-  popTimer = setTimeout(()=>popup.classList.remove('show'), 2800);
+  popTimer = setTimeout(()=>popup.classList.remove('show'), 4000);
 }
+let popWord = null;
+function popRender(){
+  const on = againHas(popWord.en);
+  document.getElementById('popRv').classList.toggle('off', !on);
+  document.getElementById('popRvText').textContent = on ? '✓ В «Повторить»' : 'Убрано';
+  document.getElementById('popRvBtn').textContent = on ? 'Убрать' : 'Вернуть';
+}
+document.getElementById('popRvBtn').addEventListener('click', ()=>{
+  if(againHas(popWord.en)) againRemove(popWord.en); else againAdd(popWord);
+  popRender();
+  clearTimeout(popTimer);
+  popTimer = setTimeout(()=>popup.classList.remove('show'), 4000);
+});
 document.addEventListener('click', e=>{
-  if(!e.target.closest('td.en')) popup.classList.remove('show');
+  if(!e.target.closest('td.en, .pb-item .pen, #wordPopup')) popup.classList.remove('show');
 });
 
 /* ================= УЧИТЬ ================= */
@@ -1185,7 +1290,10 @@ function renderLearn(){
   }).join('');
 
   document.querySelectorAll('#rows td.en').forEach(td=>{
-    td.addEventListener('click', ()=>showPopup(td, words[+td.dataset.i]));
+    const w = words[+td.dataset.i];
+    td.dataset.rv = againKey(w.en);
+    td.classList.toggle('inrv', againHas(w.en));
+    td.addEventListener('click', ()=>againTap(td, w));
   });
   document.querySelectorAll('#rows input').forEach(c=>{
     c.onchange = ev=>{
@@ -1464,7 +1572,7 @@ function renderQuiz(){
 let rev = null;
 function startReview(){
   const due = dueList();
-  const box = document.getElementById('review');
+  const box = document.getElementById('rvWrite');
   if(!due.length){
     box.innerHTML = `<div class="card result">
       <div class="big" style="font-size:48px">🎉</div>
@@ -1480,7 +1588,7 @@ function startReview(){
   renderReview();
 }
 function renderReview(){
-  const t = document.getElementById('review');
+  const t = document.getElementById('rvWrite');
   if(rev.idx >= rev.items.length){
     if(rev.correct===rev.items.length) confetti();
     t.innerHTML = `<div class="card result">
@@ -1539,6 +1647,71 @@ function renderReview(){
   document.getElementById('rSkip').onclick = ()=>{ if(!rev.answered) finish(false, true); };
   inp.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
 }
+
+/* ================= ПОВТОРИТЬ: КАРТОЧКИ ================= */
+let rvMode = 'cards';
+let rvDeck = {items:[], idx:0};
+function initReviewTab(){ rvSetMode('cards'); }
+function rvSetMode(m){
+  rvMode = m;
+  document.getElementById('rvModeCards').classList.toggle('active', m==='cards');
+  document.getElementById('rvModeWrite').classList.toggle('active', m==='write');
+  document.getElementById('rvCardsView').style.display = m==='cards' ? 'block' : 'none';
+  document.getElementById('rvWrite').style.display = m==='write' ? 'block' : 'none';
+  if(m==='cards'){ rvDeck = {items:againList(), idx:0}; rvRender(); }
+  else startReview();
+}
+function rvRender(){
+  const has = rvDeck.items.length > 0;
+  document.getElementById('rvEmpty').style.display = has ? 'none' : 'block';
+  document.getElementById('rvDeck').style.display = has ? 'block' : 'none';
+  if(!has) return;
+  rvDeck.idx = Math.min(rvDeck.idx, rvDeck.items.length-1);
+  const c = document.getElementById('rvCard');
+  flipReset(c);
+  applyDir(c);
+  const w = rvDeck.items[rvDeck.idx];
+  document.getElementById('rvCardEn').textContent = w.en;
+  document.getElementById('rvCardIpa').textContent = w.ipa || '';
+  document.getElementById('rvCardRu').textContent = w.ru;
+  document.getElementById('rvCounter').textContent = (rvDeck.idx+1)+' / '+rvDeck.items.length;
+  document.getElementById('rvPrev').disabled = rvDeck.idx===0;
+  document.getElementById('rvNext').disabled = rvDeck.idx===rvDeck.items.length-1;
+  document.getElementById('rvStatus').textContent = '';
+  rvRenderList();
+}
+function rvRenderList(){
+  document.getElementById('rvList').innerHTML = rvDeck.items.map((w,i)=>
+    '<li><div class="t"><b>'+pbEsc(w.en)+'</b><span>'+pbEsc(w.ru)+'</span></div>'+
+    '<button type="button" data-i="'+i+'" aria-label="Убрать из повторения">✕</button></li>').join('');
+}
+function rvDrop(i){
+  againRemove(rvDeck.items[i].en);
+  rvDeck.items.splice(i,1);
+  if(i < rvDeck.idx) rvDeck.idx--;
+  rvRender();
+}
+document.getElementById('rvModeCards').onclick = ()=>rvSetMode('cards');
+document.getElementById('rvModeWrite').onclick = ()=>rvSetMode('write');
+document.getElementById('rvCard').addEventListener('click', ()=>document.getElementById('rvCard').classList.toggle('flipped'));
+document.getElementById('rvPrev').onclick = ()=>{ if(rvDeck.idx>0){ rvDeck.idx--; rvRender(); } };
+document.getElementById('rvNext').onclick = ()=>{ if(rvDeck.idx<rvDeck.items.length-1){ rvDeck.idx++; rvRender(); } };
+document.getElementById('rvKnow').onclick = ()=>{ rvDrop(rvDeck.idx); bump(); };
+document.getElementById('rvSkip').onclick = ()=>{
+  bump();
+  const last = rvDeck.idx === rvDeck.items.length-1;
+  rvDeck.idx = last ? 0 : rvDeck.idx+1;   // после последней — новый круг
+  rvRender();
+  if(last) document.getElementById('rvStatus').textContent = 'Круг пройден — начинаем сначала';
+};
+document.getElementById('rvShuffle').onclick = ()=>{
+  const a = rvDeck.items;
+  for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [a[i],a[j]]=[a[j],a[i]]; }
+  rvDeck.idx = 0; rvRender();
+};
+document.getElementById('rvList').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(b) rvDrop(+b.dataset.i);
+});
 
 /* ================= ФРАЗЫ ================= */
 let phrState = { items:[], idx:0, answered:false };
@@ -1769,6 +1942,13 @@ function pbRenderList(){
     html += '</div></div>';
   });
   body.innerHTML = html || '<div class="pb-empty">Ничего не найдено — попробуй другой запрос.</div>';
+  body.querySelectorAll('.pen').forEach(el => {
+    const it = PB_ALL.find(x => x.en === el.textContent);
+    if(!it) return;
+    el.dataset.rv = againKey(it.en);
+    el.classList.toggle('inrv', againHas(it.en));
+    el.addEventListener('click', ev => { ev.preventDefault(); againTap(el, it); });
+  });
   body.querySelectorAll('input[type=checkbox]').forEach(c => {
     c.onchange = ev => {
       pbToggle(ev.target.dataset.en, ev.target.checked);
@@ -1840,6 +2020,7 @@ document.getElementById('pbSkip').onclick = () => {
   const it = pbCards.items[pbCards.idx];
   if(!it) return;
   pbToggle(it.en, false);
+  againAdd(it);
   if(pbCards.idx < pbCards.items.length - 1){ pbCards.idx++; pbRenderCard(); }
   else pbRenderCard();
 };
@@ -1913,6 +2094,13 @@ function makeSpeaking(P, mname, topics, phraseTopic){
       html += '</div></div>';
     });
     body.innerHTML = html || '<div class="pb-empty">Ничего не найдено — попробуй другой запрос.</div>';
+    body.querySelectorAll('.pen').forEach(el => {
+      const it = ALL.find(x => x.en === el.textContent);
+      if(!it) return;
+      el.dataset.rv = againKey(it.en);
+      el.classList.toggle('inrv', againHas(it.en));
+      el.addEventListener('click', ev => { ev.preventDefault(); againTap(el, it); });
+    });
     body.querySelectorAll('input[type=checkbox]').forEach(c => {
       c.onchange = ev => {
         toggle(ev.target.dataset.k, ev.target.checked);
@@ -1976,6 +2164,7 @@ function makeSpeaking(P, mname, topics, phraseTopic){
   $('Skip').onclick = () => {
     const it = cards.items[cards.idx]; if(!it) return;
     toggle(it.k, false);
+    againAdd(it);
     if(cards.idx < cards.items.length - 1) cards.idx++;
     renderCard();
   };
@@ -2099,7 +2288,7 @@ function renderPanel(m){
   else if(m==='flashcards') initFlash();
   else if(m==='match') startMatch();
   else if(m==='test') startTest();
-  else if(m==='review') startReview();
+  else if(m==='review') initReviewTab();
   else if(m==='phrases') initPhrases();
   else if(m==='phrasebook') initPhrasebook();
   else if(m==='gateway') initGateway();
@@ -2202,7 +2391,14 @@ window.addEventListener('error', ev=>{
 });
 try{ renderHeader(); }catch(e){ showFatal('renderHeader: ' + e.message); }
 try{ renderStreak(); }catch(e){}
-try{ updateBadge(); }catch(e){}
+try{
+  if(!store.again){
+    store.again = {};
+    Object.keys(store.srs).forEach(en=>{ if(WORDMAP[en]) againAdd(WORDMAP[en]); });
+    save();
+  }
+  updateBadge();
+}catch(e){}
 try{ buildThemeDots(); }catch(e){}
 // Панель вкладок липкая; тень и рамку включаем только когда она прилипла к верху,
 // иначе рамка висит вокруг панели и в обычном положении.
