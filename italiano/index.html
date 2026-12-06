@@ -249,6 +249,10 @@
     padding:7px 16px;border-radius:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
   .pb-modes button:hover{border-color:var(--border-strong);color:var(--text)}
   .pb-modes button.active{background:var(--accent-grad);border-color:transparent;color:var(--btn-text)}
+  .review-modes{justify-content:center;margin-bottom:18px}
+  #reviewCard{display:block;background:none;border:0;padding:0;color:inherit;font:inherit;border-radius:20px}
+  #reviewCard:focus-visible{outline:2px solid var(--accent-bright);outline-offset:4px}
+  #reviewStatus{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
   .pb-search{width:100%;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text);
     padding:11px 14px;border-radius:12px;font:inherit;font-size:14px;margin-bottom:12px;outline:none;transition:.2s}
   .pb-search:focus{border-color:var(--accent);box-shadow:0 0 16px var(--glow-accent)}
@@ -661,8 +665,49 @@
   <!-- TEST -->
   <div id="test"></div>
 
-  <!-- REVIEW (SRS) -->
-  <div id="review"></div>
+  <!-- REVIEW -->
+  <div id="review">
+    <div class="pb-modes review-modes" role="group" aria-label="Режим повторения">
+      <button type="button" class="active" id="reviewModeCards" aria-pressed="true">Карточки</button>
+      <button type="button" id="reviewModeWrite" aria-pressed="false">Письменно</button>
+    </div>
+    <div id="reviewEmpty" class="card result" hidden>
+      <div class="hint">Здесь появятся слова, которые ты отметил кнопкой «Не знаю».</div>
+    </div>
+    <div id="reviewDeck" hidden>
+      <div class="fc-dir" role="group" aria-label="Какой стороной показывать карточку">
+        <button type="button" data-dir="fwd">IT → RU</button>
+        <button type="button" data-dir="rev">RU → IT</button>
+        <button type="button" data-dir="mix">Вперемешку</button>
+      </div>
+      <div class="fc-wrap">
+        <button type="button" class="fc-card pb-card" id="reviewCard" aria-describedby="reviewHint">
+          <span class="fc-front">
+            <span class="fc-label">По-итальянски</span>
+            <span class="fc-word" lang="it" id="reviewWord"></span>
+            <span class="fc-ipa" id="reviewIpa"></span>
+          </span>
+          <span class="fc-back">
+            <span class="fc-label">Перевод</span>
+            <span class="fc-ru" id="reviewTranslation"></span>
+          </span>
+        </button>
+      </div>
+      <div class="fc-hint" id="reviewHint">Нажми на карточку, чтобы перевернуть</div>
+      <div class="fc-nav">
+        <button type="button" id="reviewPrev" aria-label="Предыдущая карточка">‹</button>
+        <span class="fc-counter" id="reviewCounter" aria-live="polite"></span>
+        <button type="button" id="reviewNext" aria-label="Следующая карточка">›</button>
+      </div>
+      <div class="fc-progress-row">
+        <button type="button" id="reviewKnow">✓ Знаю — убрать</button>
+        <button type="button" id="reviewSkip">✗ Не знаю — оставить</button>
+        <button type="button" id="reviewShuffle">⇄ Перемешать</button>
+      </div>
+    </div>
+    <div id="reviewStatus" role="status"></div>
+    <div id="reviewWritten" hidden></div>
+  </div>
 
   <!-- PHRASES -->
   <div id="phrases" style="display:none">
@@ -828,6 +873,17 @@ store.drill ||= {};
 
 function save(){ try{ storage.setItem(LS, JSON.stringify(store)); }catch(e){} }
 
+// Переносим старую очередь при первом запуске, включая слова с будущей датой.
+if(!Array.isArray(store.reviewCards)){
+  store.reviewCards = Object.keys(store.srs)
+    .filter(en => Object.hasOwn(WORDMAP, en)).map(en => 'word:' + en);
+  save();
+}
+
+function queueReviewCard(key){
+  if(!store.reviewCards.includes(key)) store.reviewCards.unshift(key);
+}
+
 let cur = Math.min(store.lastDay, SCHED.length-1);
 let mode = 'learn';
 let lastPractice = 'flashcards';
@@ -869,6 +925,7 @@ function renderStreak(){
 const SRS_INT = [0,1,3,7];
 function srsWrong(en){
   if(!WORDMAP[en]) return;
+  queueReviewCard('word:' + en);
   store.srs[en] = {box:0, due:today()};
   save(); updateBadge();
 }
@@ -885,7 +942,7 @@ function dueList(){
   return Object.keys(store.srs).filter(k=>store.srs[k].due<=t && WORDMAP[k]);
 }
 function updateBadge(){
-  const n = dueList().length;
+  const n = store.reviewCards.length;
   document.getElementById('srsBadge').textContent = n || '';
 }
 
@@ -1020,6 +1077,7 @@ function applyDir(el){
   if(!el) return;
   const rev = cardDir === 'rev' || (cardDir === 'mix' && Math.random() < .5);
   el.classList.toggle('rev', rev);
+  if(el === reviewCard) syncReviewCardSide();
   const hint = el.closest('.fc-wrap') && el.closest('.fc-wrap').nextElementSibling;
   if(hint && hint.classList.contains('fc-hint'))
     hint.textContent = rev ? 'Скажи по-итальянски — потом переверни и сверь' : 'Нажми на карточку, чтобы перевернуть';
@@ -1241,7 +1299,7 @@ function renderQuiz(){
 let rev = null;
 function startReview(){
   const due = dueList();
-  const box = document.getElementById('review');
+  const box = document.getElementById('reviewWritten');
   if(!due.length){
     box.innerHTML = `<div class="card result">
       <div class="big" style="font-size:48px">🎉</div>
@@ -1257,7 +1315,7 @@ function startReview(){
   renderReview();
 }
 function renderReview(){
-  const t = document.getElementById('review');
+  const t = document.getElementById('reviewWritten');
   if(rev.idx >= rev.items.length){
     if(rev.correct===rev.items.length) confetti();
     t.innerHTML = `<div class="card result">
@@ -1316,6 +1374,93 @@ function renderReview(){
   document.getElementById('rSkip').onclick = ()=>{ if(!rev.answered) finish(false, true); };
   inp.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
 }
+
+/* ================= ПОВТОРИТЬ: КАРТОЧКИ ================= */
+let reviewDeck = [];
+let reviewIndex = 0;
+const reviewCard = document.getElementById('reviewCard');
+const reviewStatus = document.getElementById('reviewStatus');
+const reviewPrev = document.getElementById('reviewPrev');
+const reviewNext = document.getElementById('reviewNext');
+const reviewModeCards = document.getElementById('reviewModeCards');
+const reviewModeWrite = document.getElementById('reviewModeWrite');
+
+function setReviewMode(cards){
+  reviewModeCards.classList.toggle('active', cards);
+  reviewModeWrite.classList.toggle('active', !cards);
+  reviewModeCards.setAttribute('aria-pressed', cards);
+  reviewModeWrite.setAttribute('aria-pressed', !cards);
+  document.getElementById('reviewWritten').hidden = cards;
+  if(cards){
+    reviewDeck = store.reviewCards.slice();
+    reviewIndex = 0;
+    renderReviewCard();
+  }else{
+    document.getElementById('reviewDeck').hidden = true;
+    document.getElementById('reviewEmpty').hidden = true;
+    reviewStatus.textContent = '';
+    startReview();
+  }
+}
+
+function syncReviewCardSide(){
+  const showTranslation = reviewCard.classList.contains('rev') !== reviewCard.classList.contains('flipped');
+  reviewCard.querySelector('.fc-front').setAttribute('aria-hidden', showTranslation);
+  reviewCard.querySelector('.fc-back').setAttribute('aria-hidden', !showTranslation);
+}
+
+function renderReviewCard(){
+  const count = reviewDeck.length;
+  document.getElementById('reviewDeck').hidden = !count;
+  document.getElementById('reviewEmpty').hidden = !!count;
+  reviewStatus.textContent = '';
+  if(!count) return;
+
+  const key = reviewDeck[reviewIndex];
+  const word = key.startsWith('word:') ? WORDMAP[key.slice(5)] : null;
+  const phrase = word ? null : PB_ALL.find(p => 'phrase:' + p.it === key);
+  document.getElementById('reviewWord').textContent = word ? studyWord(word) : phrase.it;
+  document.getElementById('reviewIpa').textContent = word ? studyIpa(word) : phrase.ipa || '';
+  document.getElementById('reviewTranslation').textContent = (word || phrase).ru;
+  flipReset(reviewCard);
+  applyDir(reviewCard);
+  document.getElementById('reviewCounter').textContent = (reviewIndex + 1) + ' / ' + count;
+  reviewPrev.disabled = reviewIndex === 0;
+  reviewNext.disabled = reviewIndex === count - 1;
+}
+
+reviewModeCards.onclick = () => { if(!reviewModeCards.classList.contains('active')) setReviewMode(true); };
+reviewModeWrite.onclick = () => { if(!reviewModeWrite.classList.contains('active')) setReviewMode(false); };
+reviewCard.onclick = () => {
+  reviewCard.classList.toggle('flipped');
+  syncReviewCardSide();
+};
+reviewPrev.onclick = () => { reviewIndex--; renderReviewCard(); };
+reviewNext.onclick = () => { reviewIndex++; renderReviewCard(); };
+document.getElementById('reviewShuffle').onclick = () => {
+  shuffle(reviewDeck);
+  reviewIndex = 0;
+  renderReviewCard();
+};
+document.getElementById('reviewSkip').onclick = () => {
+  reviewIndex = (reviewIndex + 1) % reviewDeck.length;
+  bump();
+  renderReviewCard();
+  if(reviewIndex === 0) reviewStatus.textContent = 'Круг пройден — начинаем сначала';
+};
+document.getElementById('reviewKnow').onclick = () => {
+  const [key] = reviewDeck.splice(reviewIndex, 1);
+  store.reviewCards = store.reviewCards.filter(item => item !== key);
+  if(key.startsWith('word:')) delete store.srs[key.slice(5)];
+  reviewIndex = Math.max(0, Math.min(reviewIndex, reviewDeck.length - 1));
+  bump();
+  updateBadge();
+  renderReviewCard();
+  if(!reviewDeck.length){
+    reviewStatus.textContent = 'Все карточки повторены';
+    reviewModeCards.focus();
+  }
+};
 
 /* ================= ФРАЗЫ ================= */
 let phrState = { items:[], idx:0, answered:false };
@@ -1388,7 +1533,7 @@ setupPhraseButtons();
 /* ================= ПРОГРЕСС (СТАТИСТИКА) ================= */
 function renderStats(){
   const learnedTotal = Object.values(store.lessons).reduce((s,l)=>s+(l.learned?l.learned.length:0),0);
-  const dueN = dueList().length;
+  const reviewCount = store.reviewCards.length;
   const s = store.streak;
   const alive = s.last===today() || s.last===addDays(today(),-1);
   const lastTest = store.history.length ? store.history[store.history.length-1] : null;
@@ -1396,7 +1541,7 @@ function renderStats(){
     '<div class="stat-card"><div class="k">Выучено</div><div class="v" style="color:var(--good)">'+learnedTotal+'</div><div class="s">из '+TOTAL_WORDS+' слов</div></div>'+
     '<div class="stat-card"><div class="k">Фразы</div><div class="v" style="color:var(--accent-2)">'+store.pb.learned.filter(k=>PB_ALL.some(p=>p.it===k)).length+'</div><div class="s">из '+PB_TOTAL+' фраз</div></div>'+
     '<div class="stat-card"><div class="k">Серия</div><div class="v">🔥 '+(alive?s.count:0)+'</div><div class="s">дней подряд</div></div>'+
-    '<div class="stat-card"><div class="k">На повторении</div><div class="v" style="color:var(--bad)">'+dueN+'</div><div class="s">слов ждут сегодня</div></div>'+
+    '<div class="stat-card"><div class="k">Карточки на повторении</div><div class="v" style="color:var(--bad)">'+reviewCount+'</div><div class="s">слов и фраз</div></div>'+
     '<div class="stat-card"><div class="k">Последний тест</div><div class="v">'+(lastTest?lastTest.c+'/'+lastTest.t:'—')+'</div><div class="s">'+(lastTest?('день '+lastTest.day):'ещё не было')+'</div></div>';
 
   // теплокарта: 12 недель
@@ -1935,6 +2080,11 @@ function nextRule(){
 const PB_GROUPS = JSON.parse(document.getElementById('phrasebook-data').textContent).groups;
 const PB_ALL = PB_GROUPS.flatMap(g => g.items.map(it => ({...it, cat:g.cat})));
 const PB_TOTAL = PB_ALL.length;
+const reviewKeys = new Set([
+  ...Object.keys(WORDMAP).map(en => 'word:' + en),
+  ...PB_ALL.map(p => 'phrase:' + p.it)
+]);
+store.reviewCards = [...new Set(store.reviewCards.filter(key => reviewKeys.has(key)))];
 store.pb ||= {learned:[]};
 if(!Array.isArray(store.pb.learned)) store.pb.learned = [];
 
@@ -2082,7 +2232,9 @@ document.getElementById('pbKnow').onclick = () => {
 document.getElementById('pbSkip').onclick = () => {
   const it = pbCards.items[pbCards.idx];
   if(!it) return;
+  queueReviewCard('phrase:' + it.it);
   pbToggle(it.it, false); pbStep();
+  updateBadge();
 };
 
 /* ================= НАВИГАЦИЯ ================= */
@@ -2096,7 +2248,7 @@ function renderPanel(m){
   else if(m==='flashcards') initFlash();
   else if(m==='match') startMatch();
   else if(m==='test') startTest();
-  else if(m==='review') startReview();
+  else if(m==='review') setReviewMode(true);
   else if(m==='phrases') initPhrases();
   else if(m==='phrasebook') initPhrasebook();
   else if(m==='grammar') renderGrammar();
