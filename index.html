@@ -604,13 +604,9 @@
     .card .word{font-size:28px}
   }
 
-  @keyframes slideIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-  @keyframes slideOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-12px) scale(.99)}}
-  .slide-in{animation:slideIn .38s cubic-bezier(.22,.61,.36,1) both}
-  .slide-out{animation:slideOut .22s cubic-bezier(.4,0,1,1) both}
   @keyframes rowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
   #rows tr{animation:rowIn .35s ease both}
-  @media (prefers-reduced-motion: reduce){.slide-in,.slide-out,#rows tr,.conf{animation:none !important}}
+  @media (prefers-reduced-motion: reduce){#rows tr,.conf{animation:none !important}}
 
   @media (min-width:1000px){
     .hero-title{font-size:clamp(110px,12vw,190px)}
@@ -1077,7 +1073,11 @@ function againRemove(en){
   Object.keys(store.srs).forEach(k=>{ if(againKey(k)===againKey(en)) delete store.srs[k]; });
   save(); updateBadge(); againMark(en);
 }
-function againList(){ return Object.values(store.again).sort((a,b)=>(b.at||0)-(a.at||0)); }
+function againList(){
+  return Object.values(store.again)
+    .filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string')
+    .sort((a,b)=>(b.at||0)-(a.at||0));
+}
 function againMark(en){
   document.querySelectorAll('[data-rv]').forEach(el=>{
     if(el.dataset.rv === againKey(en)) el.classList.toggle('inrv', againHas(en));
@@ -2322,35 +2322,21 @@ function syncTabs(m){
   if(lbl) lbl.style.display = dayOnly ? '' : 'none';
 }
 function setMode(m){
-  const prev = mode;
+  const previous = mode;
   mode = m;
   syncTabs(m);
-  const oldEl = document.getElementById(prev);
-  const newEl = document.getElementById(m);
-  if(prev === m || !oldEl || oldEl.style.display === 'none'){
-    PANELS.forEach(id=>{ document.getElementById(id).style.display = id===m?'block':'none'; });
-    renderPanel(m);
-    newEl.classList.remove('slide-out');
-    newEl.classList.add('slide-in');
-    newEl.addEventListener('animationend', ()=>newEl.classList.remove('slide-in'), {once:true});
-    return;
+  PANELS.forEach(id=>{
+    document.getElementById(id).style.display = id===m ? 'block' : 'none';
+  });
+  const panel = document.getElementById(m);
+  if(previous !== m && window.scrollY > 0){
+    const tabsBottom = document.querySelector('.bar').getBoundingClientRect().bottom;
+    const panelTop = panel.getBoundingClientRect().top;
+    if(panelTop < tabsBottom || panelTop >= window.innerHeight){
+      window.scrollBy({top:panelTop - tabsBottom - 12, behavior:'instant'});
+    }
   }
-  oldEl.classList.remove('slide-in');
-  oldEl.classList.add('slide-out');
-  let switched = false;
-  const doSwitch = ()=>{
-    if(switched) return;
-    switched = true;
-    oldEl.classList.remove('slide-out');
-    PANELS.forEach(id=>{ document.getElementById(id).style.display = id===m?'block':'none'; });
-    renderPanel(m);
-    newEl.classList.add('slide-in');
-    const clearIn = ()=>newEl.classList.remove('slide-in');
-    newEl.addEventListener('animationend', clearIn, {once:true});
-    setTimeout(clearIn, 500);
-  };
-  oldEl.addEventListener('animationend', doSwitch, {once:true});
-  setTimeout(doSwitch, 300);
+  renderPanel(m);
 }
 document.querySelectorAll('#mainTabs button').forEach(b=>{
   b.onclick = ()=>{ const t=b.dataset.tab; setMode(t==='practice' ? lastPractice : t); };
